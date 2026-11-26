@@ -1,7 +1,24 @@
 font-family = "CommitMono Nerd Font"
 font-size = 12
 
-theme = catppuccin-macchiato.conf
+macos-option-as-alt = true
+
+keybind = option+one=goto_tab:1
+keybind = option+two=goto_tab:2
+keybind = option+three=goto_tab:3
+keybind = option+four=goto_tab:4
+keybind = option+five=goto_tab:5
+keybind = option+six=goto_tab:6
+keybind = option+seven=goto_tab:7
+keybind = option+eight=goto_tab:8
+keybind = option+nine=goto_tab:9
+keybind = option+bracket_left=previous_tab
+keybind = option+bracket_right=next_tab
 
 window-padding-x = 10
 window-padding-y = 20
+
+quit-after-last-window-closed = true
+shell-integration-features = ssh-terminfo
+
+theme = light:GitHub Security Light,dark:GitHub Security Dark
