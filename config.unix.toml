@@ -1,7 +1,7 @@
 [dotfiles]
-"~/.bashrc" = { source = "tools/shell/bashrc", mode = "copy" }
-"~/.zshrc" = { source = "tools/shell/zshrc", mode = "copy" }
-"~/.profile" = { source = "tools/shell/profile.tera", mode = "template" }
+"~/.bashrc/dotfiles" = { source = "tools/shell/bashrc", template = "tera" }
+"~/.zshrc/dotfiles" = { source = "tools/shell/zshrc", template = "tera" }
+"~/.profile/dotfiles" = { source = "tools/shell/profile.tera", template = "tera" }
 "~/.bash_profile" = { mode = "absent" }
 "~/.bash_login" = { mode = "absent" }
 "~/.zprofile" = { mode = "absent" }

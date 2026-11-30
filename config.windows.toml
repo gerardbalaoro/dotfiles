@@ -2,8 +2,8 @@ include = ["environments/windows/packages.toml"]
 
 [dotfiles]
 "~/AppData/Local/clink/clink_settings" = { source = "tools/clink/settings.tera", mode = "template" }
-"~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = { source = "tools/powershell/profile.ps1", mode = "copy" }
-"~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1" = { source = "tools/powershell/profile.windows-powershell.ps1", mode = "copy" }
+"~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1/dotfiles" = { source = "tools/powershell/profile.ps1", template = "tera" }
+"~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1/dotfiles" = { source = "tools/powershell/profile.windows-powershell.ps1", template = "tera" }
 
 [bootstrap.hooks]
 # Native launchers otherwise pass PowerShell 7's module paths to Windows PowerShell.
