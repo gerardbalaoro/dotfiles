@@ -13,6 +13,7 @@ Global mise configuration links to that checkout. Updates run only when requeste
 The installers detect desktops automatically; servers, containers, and WSL get CLI-only setup.
 Machine defaults are saved once. To override them, set `env = ["desktop"]` or `env = []`
 in `~/.config/mise/miserc.local.toml`.
+Desktop selection adds GUI applications, terminal settings, fonts, and Agent Desktop.
 
 ## Installation
 
@@ -74,6 +75,15 @@ To sync separately, run `mise exec -- arc sync -g -y` from outside development c
 
 Legacy skillshare migration is manual. The manifest currently declares no MCP servers.
 
+`~/.agents/AGENTS.md` is rendered from [tools/agents/AGENTS.md.tera](tools/agents/AGENTS.md.tera).
+It adds Boat rules when `boat` is on PATH and Agent Desktop rules when `agent-desktop` is installed.
+On WSL, the Agent Desktop rules also apply when the Windows host has `agent-desktop`; agents then run it through `cmd.exe`.
+Boat is installed manually. After installing it, run `mise dot apply ~/.agents/AGENTS.md` on connected installations,
+or rerun the apply-once installer with `--only dotfiles`.
+
+Skills for working on this repository are declared in [.agents/agents.toml](.agents/agents.toml).
+Run `mise exec -- arc sync -y` from the repository root after changing it.
+
 ## Updates
 
 From any directory:
@@ -97,3 +107,8 @@ Use `mise dot add <target>` to capture edits from managed copies; edit template 
 
 To upgrade installed packages and tools, run `mise bootstrap --upgrade`.
 On macOS, also run `brew upgrade`.
+
+## Tests
+
+Run `mise run test` from a development checkout.
+The tests use temporary homes and apply dotfiles only; they do not provision the current machine.
