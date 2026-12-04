@@ -1,7 +1,7 @@
 include = ["environments/linux/packages.toml"]
 
 [dotfiles]
-"~/.config/environment.d/60-mise.conf" = { source = "tools/mise/environment/linux.conf.tera", mode = "template" }
+"~/.config/environment.d/60-mise.conf" = { source = "environments/linux/environment.conf.tera", mode = "template" }
 
 [bootstrap.hooks]
 post-packages = "bash {{ vars.dotfiles_checkout | quote }}/environments/linux/packages.sh{% if vars.is_wsl == 'true' %} --wsl{% endif %}"
