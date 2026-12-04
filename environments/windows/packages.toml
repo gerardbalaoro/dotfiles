@@ -6,3 +6,4 @@
 "winget:chrisant996.Clink" = { version = "latest", os = "windows" }
 "winget:AgileBits.1Password.CLI" = { version = "latest", os = "windows" }
 "winget:Git.Git" = { version = "latest", os = "windows" }
+"winget:JanDeDobbeleer.OhMyPosh" = { version = "latest", os = "windows" }

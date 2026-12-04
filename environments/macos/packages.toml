@@ -1,0 +1,16 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+# The pre-packages hook installs Homebrew; GUI applications are selected by config.desktop.toml.
+[bootstrap.packages]
+"brew:curl" = { version = "latest", os = "macos" }
+"brew:wget" = { version = "latest", os = "macos" }
+"brew:zip" = { version = "latest", os = "macos" }
+"brew:unzip" = { version = "latest", os = "macos" }
+"brew:xz" = { version = "latest", os = "macos" }
+"brew:git" = { version = "latest", os = "macos" }
+"brew:git-lfs" = { version = "latest", os = "macos" }
+"brew:tmux" = { version = "latest", os = "macos" }
+"brew:fzf" = { version = "latest", os = "macos" }
+"brew:zoxide" = { version = "latest", os = "macos" }
+"brew:jandedobbeleer/oh-my-posh/oh-my-posh" = { version = "latest", os = "macos" }
+"brew-cask:1password-cli" = { version = "latest", os = "macos" }

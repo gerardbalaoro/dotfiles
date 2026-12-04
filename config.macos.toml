@@ -1,6 +1,8 @@
+include = ["environments/macos/packages.toml"]
+
 [bootstrap.hooks]
 # The Homebrew CLI supports both Intel and Apple Silicon Macs.
-pre-packages = "bash {{ vars.dotfiles_checkout | quote }}/environments/macos/packages.sh"
+pre-packages = "bash {{ vars.dotfiles_checkout | quote }}/environments/macos/homebrew.sh"
 
 [dotfiles]
 "~/.local/bin/mise-session-path" = { source = "environments/macos/session-path.sh.tera", mode = "template", permissions = "0700" }

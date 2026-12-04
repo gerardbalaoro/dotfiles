@@ -1,0 +1,14 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[bootstrap.packages]
+"brew-cask:1password" = { version = "latest", os = "macos" }
+"brew-cask:ghostty" = { version = "latest", os = "macos" }
+"brew-cask:visual-studio-code" = { version = "latest", os = "macos" }
+"winget:AgileBits.1Password" = { version = "latest", os = "windows" }
+"winget:M2Team.NanaZip" = { version = "latest", os = "windows" }
+"winget:Starpine.Screenbox" = { version = "latest", os = "windows" }
+"winget:AntibodySoftware.WizTree" = { version = "latest", os = "windows" }
+"winget:LesFerch.WinSetView" = { version = "latest", os = "windows" }
+"winget:Microsoft.WindowsTerminal" = { version = "latest", os = "windows" }
+"winget:Microsoft.VisualStudioCode" = { version = "latest", os = "windows" }
+"winget:Anomaly.OpenCode.Desktop" = { version = "latest", os = "windows" }

@@ -5,10 +5,6 @@ include = ["environments/windows/packages.toml"]
 "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1/dotfiles" = { source = "tools/powershell/profile.ps1", template = "tera" }
 "~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1/dotfiles" = { source = "tools/powershell/profile.windows-powershell.ps1", template = "tera" }
 
-[bootstrap.hooks]
-# Native launchers otherwise pass PowerShell 7's module paths to Windows PowerShell.
-post-packages = 'set "PSModulePath=" && powershell -NoProfile -ExecutionPolicy Bypass -File "{{ vars.dotfiles_checkout }}/environments/windows/packages.ps1"'
-
 [tasks."setup:windows"]
 dir = "{{ vars.dotfiles_checkout }}"
 description = "Configure Windows tool shims"
