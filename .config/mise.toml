@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+# Project-only tasks. Root mise.toml also loads as global config in connected installs.
+[tasks.test]
+description = "Validate checkout paths and installers in temporary homes"
+run = ["python3 tests/paths.py", "python3 tests/install.py"]
