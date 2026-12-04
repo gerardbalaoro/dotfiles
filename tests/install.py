@@ -131,11 +131,15 @@ def main():
             if mode == "once":
                 assert (home / ".desktop-probe").read_text().strip() == "desktop"
                 assert not (config / "miserc.local.toml").exists()
+                tools = run(["mise", "config", "ls", "--no-truncate"], isolated, home)
+                assert "npm:agent-desktop" in tools and "npm:agent-browser" in tools, tools
                 run(install, isolated, caller)
                 run(["sh", str(ROOT / "scripts/install.sh"), "--connect", "--only", "dotfiles"], isolated, home)
                 assert config.is_symlink()
             if mode == "migration":
                 assert not (home / ".desktop-probe").exists()
+                tools = run(["mise", "config", "ls", "--no-truncate"], isolated, home)
+                assert "npm:agent-browser" in tools and "npm:agent-desktop" not in tools, tools
                 assert list(config.parent.glob("mise.backup.*"))
                 backup = next(config.parent.glob("mise.backup.*"))
                 assert 'python = "3.13"' in (backup / "config.toml").read_text()

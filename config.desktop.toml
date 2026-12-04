@@ -1,4 +1,4 @@
-include = ["environments/desktop/packages.toml"]
+include = ["environments/desktop/packages.toml", "tools/mise/config.desktop.toml"]
 
 [dotfiles]
 "~/.config/ghostty" = { source = "tools/ghostty", mode = "copy", variants = [{ os = "macos" }] }
