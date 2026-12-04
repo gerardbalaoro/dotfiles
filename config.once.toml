@@ -4,7 +4,7 @@
 root = "tools/mise"
 target = "~/.config/mise"
 mode = "copy"
-exclude = ["*.tera", "mise.lock", "config.toml"]
+exclude = ["*.tera", "mise.lock", "config.toml", "tasks.toml"]
 
 [dotfile_groups.mise.entries]
 "~/.config/mise/conf.d/dotfiles.toml" = { mode = "template" }

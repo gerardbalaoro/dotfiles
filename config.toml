@@ -42,6 +42,9 @@ root = '''{{ config_source | canonicalize | dirname | replace(from='\\', to='/')
 "~/.ssh/config" = { source = "tools/ssh/config.tera", mode = "template", permissions = "0600" }
 "~/.ssh/authorized_keys" = { source = "tools/ssh/authorized_keys.tera", mode = "template", permissions = "0600" }
 
+[task_config]
+includes = ["{{ vars.dotfiles_checkout }}/tools/mise/tasks.toml"]
+
 [tasks.bootstrap]
 description = "Run setup for the selected machine environments"
 # Identity restoration needs secrets and remains an explicit operation.
@@ -53,10 +56,3 @@ depends = [
   { task = "setup:fonts", optional = true },
   { task = "setup:desktop", optional = true },
 ]
-
-[tasks."setup:identity"]
-description = "Restore Git identity and SSH keys through fnox"
-dir = "{{ vars.dotfiles_checkout }}"
-raw = true
-env = { MISE_CONFIG_DIR = "{{ vars.dotfiles_checkout }}" }
-run = 'mise exec -- fnox exec --only "DOTFILES_*" -- mise -E identity dot apply ~/.config/git/identity ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub ~/.ssh/allowed_signers'

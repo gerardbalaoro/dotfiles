@@ -1,8 +1,8 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
-[tasks."setup:identity"]
-description = "Restore Git identity and SSH keys through fnox"
-dir = '''{{ vars.dotfiles_checkout }}'''
-raw = true
-env = { MISE_CONFIG_DIR = "{{ vars.dotfiles_checkout }}" }
-run = '''mise exec -- fnox exec --only "DOTFILES_*" -- mise -E identity dot apply ~/.config/git/identity ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub ~/.ssh/allowed_signers'''
+# Apply-once installs point shared tasks at the consumer checkout.
+[vars]
+dotfiles_checkout = '''{{ vars.dotfiles_checkout }}'''
+
+[task_config]
+includes = ['''{{ vars.dotfiles_checkout }}/tools/mise/tasks.toml''']
