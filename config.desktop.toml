@@ -1,5 +1,9 @@
 include = ["environments/desktop/packages.toml", "tools/mise/config.desktop.toml"]
 
+# Dotfiles render before tools install; refresh rules that detect desktop tools.
+[bootstrap.hooks.post-tools]
+run = 'mise dot apply "~/.agents/AGENTS.md"'
+
 [dotfiles]
 "~/.config/ghostty" = { source = "tools/ghostty", mode = "copy", variants = [{ os = "macos" }] }
 "~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json" = { source = "tools/windows-terminal/settings.json", mode = "copy", variants = [{ os = "windows" }] }

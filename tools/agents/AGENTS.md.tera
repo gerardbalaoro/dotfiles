@@ -1,0 +1,46 @@
+# Agent Instructions
+
+Write in digestible sections. Avoid large walls of text.
+
+Use subagents when they help reduce context or parallelize work.
+
+Delegate exploration and research by default. The primary agent should receive findings, conclusions, relevant files, and caveats—not the full investigation trail.
+
+Handle quick, obvious tasks directly. Do not delegate just to delegate.
+
+{% if os() == "windows" -%}
+{% set boat_available = exec(command="where.exe $PATH:boat >nul 2>&1 && echo yes || echo no") | trim == "yes" -%}
+{% set agent_desktop_available = exec(command="(where.exe $PATH:agent-desktop >nul 2>&1 || mise which agent-desktop >nul 2>&1) && echo yes || echo no") | trim == "yes" -%}
+{% else -%}
+{% set boat_available = exec(command="if command -v boat >/dev/null 2>&1; then printf yes; fi") == "yes" -%}
+{% set agent_desktop_available = exec(command="if command -v agent-desktop >/dev/null 2>&1 || mise which agent-desktop >/dev/null 2>&1; then printf yes; fi") == "yes" -%}
+{% endif -%}
+{% if vars.is_wsl == "true" -%}
+{% set agent_desktop_host = exec(command="if cmd.exe /d /c where agent-desktop >/dev/null 2>&1; then printf yes; fi") == "yes" -%}
+{% else -%}
+{% set agent_desktop_host = false -%}
+{% endif -%}
+{% if boat_available -%}
+## Boat: Cloud Sandboxes
+
+Use Boat for builds, tests, heavy static checks, untrusted code, and long-running jobs on development work.
+
+- Run one-off jobs from the repository root with `boat run --push . -- <command>`.
+- Pass the sandbox ID explicitly in agent shells. Sync local edits before testing them in a reused sandbox.
+- Stop the sandbox when the job ends. Use `boat limits` to check current pricing and limits.
+- Read the [Boat agent guide](https://docs.boat.dev/ai-tools#3-add-a-rule-to-agents-md) for sandbox creation, background jobs, file sync, and port access.
+
+{% endif -%}
+{% if agent_desktop_available or agent_desktop_host -%}
+## Agent Desktop: Computer Use
+
+Use `agent-desktop` to see and operate desktop apps. Before the first use, run
+`agent-desktop skills get desktop` and `agent-desktop skills get platform`, and follow them.
+{% if agent_desktop_host %}
+In WSL, use the CLI installed on the Windows host: replace `agent-desktop` with
+`cmd.exe /d /c agent-desktop` in every command. Ignore the UNC path warning that `cmd.exe` prints.
+{% endif %}
+{% endif -%}
+## Local Instructions
+
+Read `~/.agents/AGENTS.local.md` if it exists.

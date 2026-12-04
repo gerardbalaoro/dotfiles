@@ -79,6 +79,13 @@ def main():
                 MISE_CACHE_DIR=str(home / ".cache/mise"),
                 DOTFILES_REPOSITORY=str(remote), MISE_YES="1",
             )
+            if mode == "connect":
+                # A stub stands in for the manually installed Boat CLI.
+                stub = home / "stub-bin"
+                stub.mkdir()
+                (stub / "boat").write_text("#!/bin/sh\n")
+                (stub / "boat").chmod(0o755)
+                isolated["PATH"] = f"{stub}{os.pathsep}{isolated['PATH']}"
             if mode in ("dangling", "foreign"):
                 config.parent.mkdir(parents=True)
                 target = home / "other-config"
@@ -119,6 +126,8 @@ def main():
             assert (home / ".zshrc").exists(), output
             assert not (home / ".caller-probe").exists(), output
             assert (config / "conf.d/dotfiles.toml").exists() == (mode == "once")
+            if mode == "connect":
+                assert "## Boat" in (home / ".agents/AGENTS.md").read_text()
             output = run(["mise", "tasks", "ls"], isolated, home)
             assert "setup:identity" in output, output
             assert "dotfiles:update" not in output, output
