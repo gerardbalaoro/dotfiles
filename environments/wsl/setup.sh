@@ -35,8 +35,3 @@ install_wsl_hello_sudo() {
 
 install_wsl_hello_sudo
 
-# Keep future mise commands in this checkout on the same WSL layer.
-repository="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-if [[ ! -e "$repository/.miserc.local.toml" ]]; then
-  printf 'env = ["wsl"]\n' > "$repository/.miserc.local.toml"
-fi
