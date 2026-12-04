@@ -116,6 +116,8 @@ if [ "$mode" = connect ]; then
   machine_config="$consumer_directory/miserc.local.toml"
 else
   machine_config="$config_directory/miserc.local.toml"
+  # An existing shared selection applies when no local selection exists.
+  [ -e "$machine_config" ] || [ ! -f "$config_directory/miserc.toml" ] || machine_config="$config_directory/miserc.toml"
 fi
 # Save machine defaults once, outside shared Git history.
 if [ ! -e "$machine_config" ]; then
@@ -149,6 +151,10 @@ if [ "$mode" = connect ]; then
   mise -C "$run_directory" bootstrap --from "$repository_url" --from-dir "$consumer_directory" --config-dir . --yes --update "$@"
 else
   cp "$machine_config" "$consumer_directory/miserc.local.toml"
-  MISE_CONFIG_DIR="$consumer_directory" mise -C "$consumer_directory" -E once bootstrap --yes "$@"
+  # Load the deployment overlay without replacing the machine's environments.
+  cp "$consumer_directory/config.once.toml" "$run_directory/mise.toml"
+  mkdir -p "$run_directory/tools/mise"
+  cp "$consumer_directory/tools/mise/config.toml" "$run_directory/tools/mise/config.toml"
+  (cd "$run_directory" && MISE_CONFIG_DIR="$consumer_directory" mise bootstrap --yes "$@")
 fi
 echo 'Setup complete. Open a new terminal, then run mise run setup:identity to restore Git identity and SSH keys.'

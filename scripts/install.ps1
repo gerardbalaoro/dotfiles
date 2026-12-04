@@ -115,6 +115,11 @@ try {
         $machineConfig = Join-Path $consumerDirectory 'miserc.local.toml'
     } else {
         $machineConfig = Join-Path $miseConfigDirectory 'miserc.local.toml'
+        # An existing shared selection applies when no local selection exists.
+        $sharedSelection = Join-Path $miseConfigDirectory 'miserc.toml'
+        if (-not (Test-Path -LiteralPath $machineConfig) -and (Test-Path -LiteralPath $sharedSelection)) {
+            $machineConfig = $sharedSelection
+        }
     }
     if (-not (Test-Path -LiteralPath $machineConfig)) {
         $desktop = (Test-Path (Join-Path $env:SystemRoot 'explorer.exe')) -and
@@ -127,9 +132,18 @@ try {
         $previousConfigDirectory = $env:MISE_CONFIG_DIR
         try {
             Copy-Item -LiteralPath $machineConfig -Destination (Join-Path $consumerDirectory 'miserc.local.toml') -Force
+            # Load the deployment overlay without replacing the machine's environments.
+            Copy-Item -LiteralPath (Join-Path $consumerDirectory 'config.once.toml') -Destination (Join-Path $runDirectory 'mise.toml')
+            New-Item -ItemType Directory -Path (Join-Path $runDirectory 'tools/mise') -Force | Out-Null
+            Copy-Item -LiteralPath (Join-Path $consumerDirectory 'tools/mise/config.toml') -Destination (Join-Path $runDirectory 'tools/mise/config.toml')
             $env:MISE_CONFIG_DIR = $consumerDirectory
-            & mise -C $consumerDirectory -E once bootstrap --yes @BootstrapArguments
-            if ($LASTEXITCODE -ne 0) { throw 'Bootstrap failed' }
+            Push-Location -LiteralPath $runDirectory
+            try {
+                & mise bootstrap --yes @BootstrapArguments
+                if ($LASTEXITCODE -ne 0) { throw 'Bootstrap failed' }
+            } finally {
+                Pop-Location
+            }
         } finally {
             $env:MISE_CONFIG_DIR = $previousConfigDirectory
         }

@@ -38,6 +38,10 @@ def main():
         base = Path(directory)
         remote = base / "remote"
         shutil.copytree(ROOT, remote, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        desktop_config = remote / "config.desktop.toml"
+        desktop_config.write_text(desktop_config.read_text().replace(
+            "[dotfiles]\n", '[dotfiles]\n"~/.desktop-probe" = { content = "desktop" }\n',
+        ))
         environment = dict(
             os.environ, GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1"
         )
@@ -90,6 +94,10 @@ def main():
                 assert config.is_symlink() and not checkout.exists()
                 print(f"{mode} link rejected without changes")
                 continue
+            if mode == "once":
+                config.mkdir(parents=True)
+                # A shared selection without a local one must still select desktop.
+                (config / "miserc.toml").write_text('env = ["desktop"]\n')
             if mode == "migration":
                 config.mkdir(parents=True)
                 (config / "config.toml").write_text('[tools]\npython = "3.13"\n')
@@ -121,10 +129,13 @@ def main():
                     config.symlink_to(os.path.relpath(checkout, config.parent))
                 run(install, isolated, caller)
             if mode == "once":
+                assert (home / ".desktop-probe").read_text().strip() == "desktop"
+                assert not (config / "miserc.local.toml").exists()
                 run(install, isolated, caller)
                 run(["sh", str(ROOT / "scripts/install.sh"), "--connect", "--only", "dotfiles"], isolated, home)
                 assert config.is_symlink()
             if mode == "migration":
+                assert not (home / ".desktop-probe").exists()
                 assert list(config.parent.glob("mise.backup.*"))
                 backup = next(config.parent.glob("mise.backup.*"))
                 assert 'python = "3.13"' in (backup / "config.toml").read_text()
