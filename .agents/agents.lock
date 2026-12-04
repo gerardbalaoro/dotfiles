@@ -1,0 +1,9 @@
+{
+  "extends": {},
+  "mcp": {},
+  "skills": [
+    "git-conventions",
+    "writing-documentation"
+  ],
+  "version": 1
+}

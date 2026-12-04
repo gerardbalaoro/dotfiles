@@ -1,17 +1,19 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "git-conventions": {
       "source": "gerardbalaoro/skills",
+      "ref": "15b263343c93a1aa3a5a9d4376350e0484f683ec",
       "sourceType": "github",
       "skillPath": "skills/engineering/git-conventions/SKILL.md",
-      "computedHash": "891172723e68e511b42fd3cc9cca21adb8f5013c5a6f4490edada84b11654631"
+      "computedHash": "900414f0357906e90f9f8fe4604f5895bb3b04ea3ece0d144bfdc8e633a0ff1a"
     },
     "writing-documentation": {
       "source": "gerardbalaoro/skills",
+      "ref": "15b263343c93a1aa3a5a9d4376350e0484f683ec",
       "sourceType": "github",
       "skillPath": "skills/engineering/writing-documentation/SKILL.md",
-      "computedHash": "e246d6a3a15047384be499e143b8cd703712b124cbf6dcc672851142fb343cee"
+      "computedHash": "ce1d1f0a1045369d25ab38fbaa95ada9e7d8b300602884d4a8535adaa949aa75"
     }
   }
 }

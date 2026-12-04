@@ -1,0 +1,6 @@
+agents = ["claude-code", "codex", "opencode"]
+
+# Repository skills referenced by AGENTS.md. Sync with `arc sync -y` from this directory.
+[skills]
+git-conventions = { source = "gerardbalaoro/skills", path = "skills/engineering/git-conventions", ref = "15b263343c93a1aa3a5a9d4376350e0484f683ec" }
+writing-documentation = { source = "gerardbalaoro/skills", path = "skills/engineering/writing-documentation", ref = "15b263343c93a1aa3a5a9d4376350e0484f683ec" }
