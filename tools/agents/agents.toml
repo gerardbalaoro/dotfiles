@@ -19,3 +19,7 @@ babysit-pr = { source = "t3dotgg/tstack", path = "skills/babysit-pr", ref = "11e
 leaving-pr-comments = { source = "t3dotgg/tstack", path = "skills/leaving-pr-comments", ref = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a" }
 catch-up = { source = "t3dotgg/tstack", path = "skills/catch-up", ref = "680a65b151827c0844366a1aa03ef419d977dacf" }
 refactor-tests = { source = "marekkirejczyk/skills", path = "skills/refactor-tests", ref = "daf174de8ff6f9e3d71c6b2034cd0b7f05e65310" }
+
+[mcp.executor]
+url = "https://mcp.executor.sh/mcp"
+transport = "http"

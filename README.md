@@ -66,14 +66,14 @@ Ordinary updates preserve restored identity files and keys.
 
 ## Agent Skills
 
-[tools/agents/agents.toml](tools/agents/agents.toml) declares shared skills for Claude Code, Codex, and OpenCode.
+[tools/agents/agents.toml](tools/agents/agents.toml) declares shared skills and the Executor MCP server for Claude Code, Codex, OpenCode, and Antigravity.
 Sources use pinned Git revisions; skill contents are downloaded by agentsrc rather than stored here.
 Change a manifest revision, commit, and push to publish a skill update.
 
 Bootstrap installs agentsrc through mise, then runs `arc sync -g -y` in its final hook.
 To sync separately, run `mise exec -- arc sync -g -y` from outside development checkouts.
 
-Legacy skillshare migration is manual. The manifest currently declares no MCP servers.
+Legacy skillshare migration is manual.
 
 `~/.agents/AGENTS.md` is rendered from [tools/agents/AGENTS.md.tera](tools/agents/AGENTS.md.tera).
 It adds Boat rules when `boat` is on PATH and Agent Desktop rules when `agent-desktop` is installed.
