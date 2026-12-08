@@ -21,7 +21,6 @@ minimum_release_age = "0s"
 
 [tools.opencode]
 version = "latest"
-allow_builds = true
 minimum_release_age = "0s"
 
 [bootstrap.hooks.final]
