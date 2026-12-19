@@ -1,24 +1,33 @@
 agents = ["claude-code", "codex", "opencode", "antigravity"]
 
 [skills]
-git-conventions = { source = "gerardbalaoro/skills", path = "skills/engineering/git-conventions", ref = "15b263343c93a1aa3a5a9d4376350e0484f683ec" }
-handoff = { source = "gerardbalaoro/skills", path = "skills/general/handoff", ref = "15b263343c93a1aa3a5a9d4376350e0484f683ec" }
-writing-documentation = { source = "gerardbalaoro/skills", path = "skills/engineering/writing-documentation", ref = "15b263343c93a1aa3a5a9d4376350e0484f683ec" }
-diagnosing-bugs = { source = "mattpocock/skills", path = "skills/engineering/diagnosing-bugs", ref = "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d" }
-grilling = { source = "mattpocock/skills", path = "skills/productivity/grilling", ref = "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d" }
-writing-for-agents = { source = "mattpocock/skills", path = "skills/productivity/writing-for-agents", ref = "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d" }
-asd-ste100 = { source = "plannotator/write-better", path = "skills/asd-ste100", ref = "8f0ed399053508e3f4abda0a58b91c5393f9c871" }
-write-better = { source = "plannotator/write-better", path = "skills/write-better", ref = "8f0ed399053508e3f4abda0a58b91c5393f9c871" }
-show-me = { source = "humanlayer/skills", path = "plugins/show-me/skills/show-me", ref = "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329" }
-before-and-after = { source = "vercel-labs/before-and-after", path = "skill", ref = "8306d34f459b6704e08e6adb5829fcddb0dc3557" }
-full-send = { source = "t3dotgg/tstack", path = "skills/full-send", ref = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a" }
-full-stop = { source = "t3dotgg/tstack", path = "skills/full-stop", ref = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a" }
-sol-loop = { source = "t3dotgg/tstack", path = "skills/sol-loop", ref = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a" }
-file-pr = { source = "t3dotgg/tstack", path = "skills/file-pr", ref = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a" }
-babysit-pr = { source = "t3dotgg/tstack", path = "skills/babysit-pr", ref = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a" }
-leaving-pr-comments = { source = "t3dotgg/tstack", path = "skills/leaving-pr-comments", ref = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a" }
-catch-up = { source = "t3dotgg/tstack", path = "skills/catch-up", ref = "680a65b151827c0844366a1aa03ef419d977dacf" }
-refactor-tests = { source = "marekkirejczyk/skills", path = "skills/refactor-tests", ref = "daf174de8ff6f9e3d71c6b2034cd0b7f05e65310" }
+git-conventions = "gerardbalaoro/skills"
+handoff = "gerardbalaoro/skills"
+writing-documentation = "gerardbalaoro/skills"
+diagnosing-bugs = "mattpocock/skills"
+grilling = "mattpocock/skills"
+writing-for-agents = "mattpocock/skills"
+asd-ste100 = "plannotator/write-better"
+write-better = "plannotator/write-better"
+show-me = "humanlayer/skills"
+before-and-after = "vercel-labs/before-and-after"
+full-send = "t3dotgg/tstack"
+full-stop = "t3dotgg/tstack"
+sol-loop = "t3dotgg/tstack"
+file-pr = "t3dotgg/tstack"
+babysit-pr = "t3dotgg/tstack"
+leaving-pr-comments = "t3dotgg/tstack"
+refactor-tests = "marekkirejczyk/skills"
+council = "t3dotgg/tstack"
+modernize = "t3dotgg/tstack"
+takeover = "t3dotgg/tstack"
+gerardify = "gerardbalaoro/skills"
+hyperframes = "heygen-com/hyperframes"
+hyperframes-cli = "heygen-com/hyperframes"
+hyperframes-registry = "heygen-com/hyperframes"
+media-use = "heygen-com/hyperframes"
+reverse-any-video = "heygen-com/hyperframes"
+style-sampling = "heygen-com/hyperframes"
 
 [mcp.executor]
 url = "https://mcp.executor.sh/mcp"
